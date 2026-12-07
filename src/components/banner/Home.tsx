@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function HomePage() {
   return (
-    <div className="relative bg-background text-foreground sm:pb-0 select-none overflow-hidden">
+    <div className="relative text-foreground sm:pb-0 select-none overflow-hidden">
       <div className="pt-16 sm:pt-10 sm:pb-0 lg:pt-40 lg:pb-48">
         <div className="relative mx-auto max-w-7xl px-4 sm:static sm:px-6 lg:px-8">
           <section className="sm:max-w-[19.5rem] md:max-w-[24.5rem] tab:max-w-[28rem] lg:max-w-[30rem] text-center md:text-left">
@@ -19,9 +19,9 @@ export default function HomePage() {
                 stiffness: 110,
                 delay: 0,
               }}
-              className="text-3xl font-bold sm:text-[5vw] md:text-5xl lg:leading-[5.5rem] lg:text-[5rem] text-foreground"
+              className="text-4xl font-extrabold tracking-[-0.05em] leading-[1.02] sm:text-[5vw] md:text-6xl lg:leading-[5.25rem] lg:text-[5.25rem] text-foreground"
             >
-              Explore. Learn. Ace.
+              Explore. Learn. <span className="marker">Ace.</span>
             </Motion.div>
 
             <Motion.p
@@ -34,7 +34,7 @@ export default function HomePage() {
                 stiffness: 110,
                 delay: 0.1,
               }}
-              className="mt-4 text-xl text-muted tracking-wide "
+              className="mt-5 text-lg md:text-xl text-muted tracking-[-0.01em] leading-relaxed"
             >
               Your one-stop portal for academic resources
             </Motion.p>
@@ -53,7 +53,7 @@ export default function HomePage() {
             >
               <Link
                 href="#learn"
-                className="p-3 rounded-md border border-border bg-background text-muted hover:bg-foreground hover:text-background ease-in duration-200"
+                className="btn-ink h-12 px-7 text-[0.95rem]"
                 type="button"
                 aria-label="link to projects section"
               >
@@ -77,7 +77,7 @@ export default function HomePage() {
                       delay: Math.random(),
                     }}
                     key={index}
-                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-lg"
+                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-panel border border-line bg-card shadow-lift"
                   >
                     <Image
                       src={image.url}
@@ -102,7 +102,7 @@ export default function HomePage() {
                       delay: Math.random(),
                     }}
                     key={index}
-                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-lg "
+                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-panel border border-line bg-card shadow-lift"
                   >
                     <Image
                       src={image.url}
@@ -127,7 +127,7 @@ export default function HomePage() {
                       delay: Math.random(),
                     }}
                     key={i}
-                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-lg"
+                    className="floating-image h-52 w-36 md:h-64 md:w-44 overflow-hidden rounded-panel border border-line bg-card shadow-lift"
                   >
                     <Image
                       src={image.url}

@@ -28,14 +28,14 @@ const Page = async ({ params }: NotesProps) => {
   return year === "1st_year" ? (
     <YearOne folders={folders} />
   ) : (
-    <div className="min-h-screen p-8">
+    <div className="min-h-screen px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header
           heading={"Select your Branch"}
           tag="branches"
           total={branches.length}
         />
-        <div className="flex flex-col gap-5">
+        <div className="stagger flex flex-col gap-3">
           {branches.map((branch) => {
             const IconComponent = icons[branch.icon as keyof typeof icons];
             return (

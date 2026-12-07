@@ -7,13 +7,13 @@ const UserIcon = () => {
   const { user } = useUser();
   const router = useRouter();
 
-  if (!user) return <p onClick={() => router.push('/sign-up')} className="text-sm cursor-pointer ">Login/Signup</p>;
+  if (!user) return <p onClick={() => router.push('/sign-up')} className="btn-ink h-9 px-4 cursor-pointer select-none">Login/Signup</p>;
 
   return (
     <div className="relative">
       <button
         onClick={() => router.push("/profile")}
-        className="rounded-full flex items-center cursor-pointer"
+        className="rounded-full flex items-center cursor-pointer ring-1 ring-line ring-offset-2 ring-offset-background transition-[transform,box-shadow] duration-200 ease-spring hover:ring-foreground/25 hover:shadow-hover active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         {user?.imageUrl ? (
           <Image
@@ -21,10 +21,10 @@ const UserIcon = () => {
             height={100}
             src={user.imageUrl}
             alt="User"
-            className="rounded-full w-7 h-7" 
+            className="rounded-full w-8 h-8 object-cover"
           />
         ) : (
-          <div className="rounded-full bg-muted w-7 h-7"></div>
+          <div className="rounded-full bg-sunken border border-line w-8 h-8"></div>
         )}
       </button>
     </div>

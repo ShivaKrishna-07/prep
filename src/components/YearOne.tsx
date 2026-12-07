@@ -15,7 +15,7 @@ const YearOne = ({folders}:Props) => {
   const filteredFolders = filterFolders(folders, searchQuery);
   return(
     <>
-      <div className="min-h-screen p-8">
+      <div className="min-h-screen px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header
           heading={"Select your Subject"}
@@ -23,7 +23,7 @@ const YearOne = ({folders}:Props) => {
           total={folders.length}
         />
         <SearchBar placeholder="Search branch" searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-        <div className="flex flex-col gap-5">
+        <div className="stagger flex flex-col gap-3">
           {filteredFolders.map((folder:any) => (
             <SubjectCard
               branch={"all-branches"}

@@ -83,16 +83,16 @@ export default function NewProfilePage() {
   }
 
   return (
-    <div className="min-h-screen p-6 space-y-6">
+    <div className="min-h-screen px-5 py-6 md:p-10 space-y-6 max-w-6xl mx-auto">
       {/* Top header with title and back button */}
       <div className="flex items-center w-full gap-3">
         <button
           onClick={() => router.push("/")}
-          className="md:hidden p-2 rounded-md border border-border cursor-pointer transition"
+          className="md:hidden btn-icon cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-2xl w-full mr-10 md:mr-0 text-center font-semibold">
+        <h1 className="page-title w-full mr-10 md:mr-0 text-center">
           Complete Your Profile
         </h1>
       </div>
@@ -100,22 +100,22 @@ export default function NewProfilePage() {
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col md:flex-row gap-6 h-full">
           {/* Left - Profile Info */}
-          <div className="w-full md:w-1/3 rounded-lg shadow-custom dark:border dark:border-border p-6 flex justify-center items-center">
+          <div className="surface w-full md:w-1/3 rounded-panel p-8 flex justify-center items-center bg-gradient-to-b from-[#EFEBE1]/60 to-card dark:from-sunken animate-rise">
             <div className="flex flex-col items-center gap-4">
               <Image
                 alt="user"
                 src={user?.imageUrl ?? "/user.webp"}
                 width={100}
                 height={100}
-                className="w-24 h-24 rounded-full"
+                className="w-24 h-24 rounded-full object-cover ring-4 ring-card shadow-lift"
               />
-              <h2 className="text-xl capitalize text-center">{user?.fullName}</h2>
+              <h2 className="text-xl font-extrabold tracking-[-0.03em] capitalize text-center">{user?.fullName}</h2>
             </div>
           </div>
 
           {/* Right - Info Card */}
-          <div className="w-full md:w-2/3 md:shadow-custom dark:md:border dark:md:border-borderrounded-lg flex flex-col rounded-lg justify-between">
-            <div className="rounded-lg shadow-custom md:shadow-none md:border-none dark:border dark:border-border p-6 h-full">
+          <div className="w-full md:w-2/3 md:surface md:rounded-panel rounded-panel flex flex-col justify-between animate-rise [animation-delay:80ms]">
+            <div className="surface rounded-panel md:rounded-none md:bg-transparent md:!shadow-none md:border-none p-6 md:p-8 h-full">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <InfoField
                   label="Name"
@@ -131,14 +131,14 @@ export default function NewProfilePage() {
                 />
                 
                 <div>
-                  <label className="text-sm text-muted block mb-1">College Name</label>
-                  <div className="flex items-center gap-2 bg-primary-bg rounded-md px-3 py-2 border border-border">
+                  <label className="field-label">College Name</label>
+                  <div className="field">
                     <GraduationCap className="w-5 h-5 text-muted" />
                     <select
                       name="collegeName"
                       value={formData.collegeName}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
                     >
                       <option value="Vignana Bharathi Institute of technology">Vignana Bharathi Institute of technology</option>
                       <option value="other">Other</option>
@@ -148,8 +148,8 @@ export default function NewProfilePage() {
                 
                 {isOtherCollege && (
                   <div>
-                    <label className="text-sm text-muted block mb-1">Other College Name</label>
-                    <div className="flex items-center gap-2 bg-primary-bg rounded-md px-3 py-2 border border-border">
+                    <label className="field-label">Other College Name</label>
+                    <div className="field">
                       <GraduationCap className="w-5 h-5 text-muted" />
                       <input
                         type="text"
@@ -157,7 +157,7 @@ export default function NewProfilePage() {
                         value={formData.collegeOther}
                         onChange={handleChange}
                         placeholder="Enter your college name"
-                        className="w-full bg-transparent border-none outline-none"
+                        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
                         required={isOtherCollege}
                       />
                     </div>
@@ -165,14 +165,14 @@ export default function NewProfilePage() {
                 )}
                 
                 <div>
-                  <label className="text-sm text-muted block mb-1">Department</label>
-                  <div className="flex items-center gap-2 bg-primary-bg rounded-md px-3 py-2 border border-border">
+                  <label className="field-label">Department</label>
+                  <div className="field">
                     <MonitorSmartphone className="w-5 h-5 text-muted" />
                     <select
                       name="department"
                       value={formData.department}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
                     >
                       <option value="CSE">CSE</option>
                       <option value="IT">IT</option>
@@ -188,14 +188,14 @@ export default function NewProfilePage() {
                 </div>
                 
                 <div>
-                  <label className="text-sm text-muted block mb-1">Year</label>
-                  <div className="flex items-center gap-2 bg-primary-bg rounded-md px-3 py-2 border border-border">
+                  <label className="field-label">Year</label>
+                  <div className="field">
                     <GraduationCap className="w-5 h-5 text-muted" />
                     <select
                       name="year"
                       value={formData.year}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
                     >
                       <option value="1st year">1st year</option>
                       <option value="2nd year">2nd year</option>
@@ -208,11 +208,11 @@ export default function NewProfilePage() {
             </div>
 
             {/* Submit Button */}
-            <div className="flex justify-end gap-4 mt-4 md:mb-4 md:mr-6">
+            <div className="flex justify-end gap-3 mt-5 md:mb-8 md:mr-8">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-blue-600 text-white px-6 py-2 rounded-md flex items-center justify-center gap-2 hover:bg-blue-700 transition disabled:opacity-50"
+                className="btn-ink px-6"
               >
                 {isSubmitting ? 'Saving...' : 'Save Profile'}
               </button>
@@ -236,13 +236,13 @@ const InfoField = ({
   readOnly?: boolean;
 }) => (
   <div>
-    <label className="text-sm text-muted block mb-1">{label}</label>
-    <div className="flex items-center gap-2 bg-primary-bg rounded-md px-3 py-2 border border-border">
+    <label className="field-label">{label}</label>
+    <div className="field">
       {icon}
       <input
         type="text"
         value={value}
-        className="w-full bg-transparent border-none outline-none"
+        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
         readOnly={readOnly}
       />
     </div>

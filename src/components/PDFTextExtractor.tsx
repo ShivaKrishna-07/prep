@@ -157,34 +157,34 @@ const PDFTextExtractor: React.FC<PDFTextExtractorProps> = ({ files, onReset }) =
 
   if (isProcessing) {
     return (
-      <div className="w-full space-y-6">
-        <div className="space-y-2">
+      <div className="w-full space-y-6 animate-rise">
+        <div className="space-y-2.5">
           <div className="flex justify-between">
-            <p className="text-sm font-medium">
+            <p className="text-sm font-semibold tracking-snug">
               {processingStage === "extracting"
                 ? "Extracting text from PDFs..."
                 : processingStage === "analyzing"
                 ? "Analyzing question patterns..."
                 : "Processing complete"}
             </p>
-            <span className="text-sm font-medium">{progress}%</span>
+            <span className="text-sm font-bold tabular-nums">{progress}%</span>
           </div>
-          <Progress value={progress} className="h-2 text-foreground bg-background" />
+          <Progress value={progress} className="h-2.5" />
         </div>
 
         {processingStage === "analyzing" && (
-          <Card className="border-2 border-primary/20">
+          <Card className="bg-sunken/60 !shadow-none animate-rise">
             <CardHeader>
               <CardTitle>Analyzing Question Patterns</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="text-lg font-medium mb-4">Finding Frequent 1-Mark Questions</h3>
+                  <h3 className="text-sm font-bold text-muted mb-3">Finding Frequent 1-Mark Questions</h3>
                   <div className="space-y-3">{Array(5).fill(0).map((_, idx) => <Skeleton key={idx} className="h-10 w-full" />)}</div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-medium mb-4">Finding Frequent 10-Mark Topics</h3>
+                  <h3 className="text-sm font-bold text-muted mb-3">Finding Frequent 10-Mark Topics</h3>
                   <div className="space-y-3">{Array(5).fill(0).map((_, idx) => <Skeleton key={idx} className="h-10 w-full" />)}</div>
                 </div>
               </div>
@@ -198,27 +198,27 @@ const PDFTextExtractor: React.FC<PDFTextExtractorProps> = ({ files, onReset }) =
   return (
     <div className="w-full">
       {analyzedQuestions ? (
-        <div className="mt-6 space-y-6">
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-semibold">Question Analysis Results</h2>
-            <Button variant="outline" className="text-muted" onClick={onReset}>
+        <div className="mt-2 space-y-6 animate-rise">
+          <div className="flex flex-wrap gap-3 justify-between items-center">
+            <h2 className="text-2xl font-extrabold tracking-[-0.035em]">Question Analysis Results</h2>
+            <Button variant="outline" onClick={onReset}>
               Upload New Files
             </Button>
           </div>
 
-          <Card className="border-2 border-border">
+          <Card className="rounded-panel">
             <CardHeader>
               <CardTitle>Most Frequently Asked Questions</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="text-lg text-muted font-medium mb-2">Frequent 1-Mark Questions</h3>
-                  <ol className="list-decimal list-inside space-y-2">
+                  <h3 className="text-sm text-muted font-bold mb-3">Frequent 1-Mark Questions</h3>
+                  <ol className="stagger list-decimal list-inside space-y-2">
                     {analyzedQuestions.one_mark_questions.map((question, idx) => (
-                      <li key={idx} className="p-2 border border-border rounded-md flex items-start">
+                      <li key={idx} className="flex items-start gap-3 rounded-box border border-line bg-card px-3.5 py-3 text-[15px] font-medium leading-snug shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-foreground/15 hover:shadow-card">
                         <span className="flex-grow">{question.text}</span>
-                        <span className="inline-flex items-center justify-center px-2 py-1 ml-2 text-xs font-bold leading-none text-background bg-foreground rounded-full">
+                        <span className="badge-ink shrink-0">
                           {question.count}×
                         </span>
                       </li>
@@ -226,12 +226,12 @@ const PDFTextExtractor: React.FC<PDFTextExtractorProps> = ({ files, onReset }) =
                   </ol>
                 </div>
                 <div>
-                  <h3 className="text-lg text-muted font-medium mb-2">Frequent 10-Mark Topics</h3>
-                  <ol className="list-decimal list-inside space-y-2">
+                  <h3 className="text-sm text-muted font-bold mb-3">Frequent 10-Mark Topics</h3>
+                  <ol className="stagger list-decimal list-inside space-y-2">
                     {analyzedQuestions.ten_mark_topics.map((topic, idx) => (
-                      <li key={idx} className="p-2 border border-border rounded-md flex items-start">
+                      <li key={idx} className="flex items-start gap-3 rounded-box border border-line bg-card px-3.5 py-3 text-[15px] font-medium leading-snug shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-foreground/15 hover:shadow-card">
                         <span className="flex-grow">{topic.text}</span>
-                        <span className="inline-flex items-center justify-center px-2 py-1 ml-2 text-xs font-bold leading-none text-background bg-foreground rounded-full">
+                        <span className="badge-ink shrink-0">
                           {topic.count}×
                         </span>
                       </li>
@@ -243,7 +243,7 @@ const PDFTextExtractor: React.FC<PDFTextExtractorProps> = ({ files, onReset }) =
           </Card>
         </div>
       ) : (
-        <div className="flex justify-center items-center py-20">
+        <div className="flex justify-center items-center py-20 animate-fade">
           <Button onClick={processFiles}>Start Processing</Button>
         </div>
       )}

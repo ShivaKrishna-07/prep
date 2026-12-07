@@ -51,7 +51,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="offcanvas" side="left">
-      <SidebarContent className="py-6" >
+      <SidebarContent className="py-5 px-1" >
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -61,7 +61,7 @@ export function AppSidebar() {
                     variant="ghost"
                     onClick={() => router.push("/chatbot")}
                   >
-                    <Plus className="w-4 h-4 mr-2" />
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"><Plus className="w-3.5 h-3.5" /></span>
                     <div onClick={() => {router.push('/chatbot');
                       setOpenMobile(false);
                     }} >Start New Chat</div>
@@ -87,14 +87,14 @@ export function AppSidebar() {
                         isActive={pathname.includes(chat._id)}
                       >
                         <Link href={`/chatbot/${chat._id}`} onClick={() => setOpenMobile(false)} >
-                          <IoChatbubblesSharp className="w-4 h-4 mr-2" />
+                          <IoChatbubblesSharp className="w-4 h-4 mr-1 opacity-60" />
                           <span>{chat.title}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))
                 ) : (
-                  <p className="text-muted-foreground text-center py-4 text-sm">
+                  <p className="mx-2 rounded-box border border-dashed border-line px-3 py-5 text-center text-sm text-muted">
                     No chats yet
                   </p>
                 )}

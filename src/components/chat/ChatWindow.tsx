@@ -130,18 +130,18 @@ export function ChatWindow({ userId, chatId }: ChatWindowProps) {
   };
 
   return (
-    <div className="flex bg-background text-foreground flex-col w-full h-full relative">
+    <div className="flex text-foreground flex-col w-full h-full relative">
       {messages.length === 0 && !chatId && (
-        <div className="absolute inset-0 h-full flex items-center justify-center flex-col p-6  bg-background">
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-primary/10 p-6 rounded-full">
-              <BotIcon className="w-12 h-12 text-primary" />
+        <div className="absolute inset-0 h-full flex items-center justify-center flex-col p-6 pb-28">
+          <div className="flex flex-col items-center gap-6 text-center animate-rise">
+            <div className="flex h-20 w-20 items-center justify-center rounded-[20px] bg-primary text-primary-foreground shadow-lift">
+              <BotIcon className="w-10 h-10" strokeWidth={1.8} />
             </div>
             <div className="space-y-2">
-              <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+              <h1 className="page-title md:text-5xl">
                 Welcome to ChatBot
               </h1>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              <p className="text-muted text-base max-w-md mx-auto">
                 Ask anything and let&apos;s chat.
               </p>
             </div>
@@ -149,8 +149,8 @@ export function ChatWindow({ userId, chatId }: ChatWindowProps) {
         </div>
       )}
 
-      <ScrollArea className="flex-1 p-4 md:px-8">
-        <div className="max-w-3xl mx-auto space-y-4 pb-20">
+      <ScrollArea className="flex-1 px-4 pt-6 md:px-8">
+        <div className="max-w-3xl mx-auto space-y-5 pb-32">
           {messages.map((msg, i) => (
             <div
               key={i}
@@ -161,14 +161,14 @@ export function ChatWindow({ userId, chatId }: ChatWindowProps) {
             >
               <div
                 className={cn(
-                  "max-w-[85%] px-4 py-3 rounded-xl",
+                  "max-w-[85%] px-4 py-3 animate-rise",
                   msg.role === "user"
-                    ? "bg-bg2 text-primary-foreground"
-                    : "bg-muted text-background "
+                    ? "rounded-[18px] rounded-br-md bg-primary text-primary-foreground shadow-card"
+                    : "rounded-[18px] rounded-bl-md border border-line bg-card text-foreground shadow-card md:px-5 md:py-4"
                 )}
               >
                 {msg.role === "assistant" ? (
-                  <div className="prose dark:prose-invert prose-sm max-w-none">
+                  <div className="prose max-w-none">
                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
                 ) : (
@@ -179,8 +179,8 @@ export function ChatWindow({ userId, chatId }: ChatWindowProps) {
           ))}
           {loading && (
             <div className="flex justify-start">
-              <div className="px-4 py-3">
-                <Loader className="w-6 h-6" />
+              <div className="flex items-center rounded-[18px] rounded-bl-md border border-line bg-card px-4 py-3 shadow-card animate-fade">
+                <Loader className="w-5 h-5" />
               </div>
             </div>
           )}
@@ -188,28 +188,28 @@ export function ChatWindow({ userId, chatId }: ChatWindowProps) {
         </div>
       </ScrollArea>
 
-      <div className="absolute bottom-0 left-0 right-0 bg-background p-4">
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background via-background/90 to-transparent px-4 pb-4 pt-8 md:pb-6">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (!chatId) createNewChat();
             else handleSend();
           }}
-          className="max-w-3xl shadow-custom dark:bg-bg2 p-1 rounded-lg mx-auto flex items-center gap-2"
+          className="max-w-3xl border border-line bg-card shadow-lift p-2 pl-3 rounded-panel mx-auto flex items-center gap-2 transition-[border-color,box-shadow] duration-200 focus-within:border-foreground/25"
         >
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything"
-            className="flex-1 dark:bg-bg2 border-none"
+            className="flex-1 h-11 border-none bg-transparent shadow-none px-1 text-base focus-visible:ring-0"
           />
           <button
-            className="bg-foreground p-2 mr-1 text-background dark:bg-muted rounded-lg"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs transition-[transform,background-color] duration-200 ease-spring hover:bg-primary/85 active:scale-90 disabled:opacity-60"
             type="submit"
             disabled={loading || creatingChat}
           >
             {loading || creatingChat ? (
-              <Loader className="w-4 h-4 text-background animate-spin" />
+              <Loader className="w-4 h-4 text-primary-foreground" />
             ) : (
               <FaArrowUp className="w-4 h-4" />
             )}

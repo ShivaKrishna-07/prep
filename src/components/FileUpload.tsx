@@ -100,9 +100,13 @@ const FileUploader: React.FC<FileUploaderProps> = ({ onFilesSelected, isProcessi
   };
 
   return (
-    <Card className="w-full">
-      <div 
-        className='relative p-6 border-2 border-border border-dashed rounded-lg transition-colors'
+    <Card className="w-full border-0 bg-transparent !shadow-none">
+      <div
+        className={`relative px-6 py-10 md:py-12 border-2 border-dashed rounded-card transition-[border-color,background-color] duration-300 ${
+          dragActive
+            ? 'border-foreground/40 bg-marker-soft/60'
+            : 'border-line bg-sunken/70 hover:border-foreground/20'
+        }`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
@@ -119,12 +123,14 @@ const FileUploader: React.FC<FileUploaderProps> = ({ onFilesSelected, isProcessi
         />
 
         <div className="flex flex-col items-center justify-center space-y-3 text-center">
-          <Upload className="w-10 h-10 text-muted" />
-          <div className="text-lg font-medium">Drag & drop PDF files here</div>
+          <div className={`icon-box h-14 w-14 rounded-[13px] bg-card shadow-card transition-transform duration-300 ease-spring ${dragActive ? 'scale-110' : ''}`}>
+            <Upload className="w-6 h-6" strokeWidth={1.9} />
+          </div>
+          <div className="text-lg font-bold tracking-snug pt-1">Drag & drop PDF files here</div>
           <div className="text-sm text-muted">
             or
           </div>
-          <Button 
+          <Button
             onClick={handleButtonClick}
             disabled={isProcessing}
             variant="outline"
@@ -132,7 +138,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({ onFilesSelected, isProcessi
           >
             Browse Files
           </Button>
-          <div className="text-xs text-muted mt-2">
+          <div className="text-xs text-faint mt-2">
             Upload 2-10 PDF files (Max 10MB each)
           </div>
         </div>

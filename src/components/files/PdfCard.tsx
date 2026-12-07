@@ -30,33 +30,33 @@ const PdfCard: React.FC<PdfCardProps> = ({ name, webViewLink }) => {
   };
 
   return (
-    <div className="bg-background dark:bg-bg2 shadow-custom rounded-md p-6 transition-all duration-300 group">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <div className="p-3 bg-bg2 dark:bg-zinc-800 border border-border rounded-lg transition-colors">
-            <FileText className="w-7 h-7 text-muted" />
+    <div className="surface rounded-[12px] px-4 py-3.5 md:px-5 md:py-4 transition-[transform,box-shadow,border-color] duration-300 ease-glide hover:-translate-y-0.5 hover:shadow-hover hover:border-foreground/10 group">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center space-x-4 min-w-0">
+          <div className="icon-box h-12 w-12">
+            <FileText className="w-6 h-6" strokeWidth={1.9} />
           </div>
-          <h3 className="md:text-xl sm:text-2xl font-semibold text-foreground">{name}</h3>
+          <h3 className="text-[15px] md:text-lg font-semibold tracking-snug text-foreground break-words min-w-0">{name}</h3>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 shrink-0">
           {/* View Button */}
           <a
             href={webViewLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center p-2 rounded-lg border border-border bg-bg2 dark:bg-bg3 dark:hover:bg-zinc-700 transition-colors duration-200"
+            className="icon-box h-10 w-10 text-muted transition-[transform,background-color,border-color,color] duration-200 ease-spring hover:bg-primary hover:border-primary hover:text-primary-foreground active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             title="View PDF"
           >
-            <Eye className="w-5 h-5 text-muted" />
+            <Eye className="w-[18px] h-[18px]" strokeWidth={1.9} />
           </a>
 
           {/* Download Button */}
           <button
             onClick={handleDownload}
-            className="flex items-center justify-center p-2 border border-border rounded-lg bg-bg2 dark:bg-bg3 dark:hover:bg-zinc-700 transition-colors duration-200"
+            className="icon-box h-10 w-10 text-muted transition-[transform,background-color,border-color,color] duration-200 ease-spring hover:bg-primary hover:border-primary hover:text-primary-foreground active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             title="Download PDF"
           >
-            <Download className="w-5 h-5 text-muted" />
+            <Download className="w-[18px] h-[18px]" strokeWidth={1.9} />
           </button>
         </div>
       </div>

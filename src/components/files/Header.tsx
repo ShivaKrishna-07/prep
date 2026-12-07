@@ -14,30 +14,30 @@ const Header: React.FC<HeaderProps> = ({ total, heading, tag }) => {
   const router = useRouter();
 
   return (
-    <div className="mb-8">
+    <div className="mb-7 pb-6 border-b border-line animate-rise">
       <div
         onClick={() => router.back()}
-        className="mb-8 cursor-pointer flex items-center gap-2 font-bold text-muted"
+        className="group mb-7 w-fit cursor-pointer flex items-center gap-2.5 text-sm font-semibold text-muted transition-colors duration-200 hover:text-foreground"
       >
-        <button className="p-2 border border-border bg-bg2 rounded-lg transition">
-          <IoIosArrowBack className="w-6 h-6 text-muted" />
+        <button className="btn-icon group-hover:-translate-x-0.5">
+          <IoIosArrowBack className="w-[18px] h-[18px]" />
         </button>
         <p className="">Back</p>
       </div>
-      <div className="flex items-center gap-3 mb-2">
-        <div className="p-2 border border-border bg-bg2 rounded-lg">
-          <Library className="w-6 h-6 text-muted" />
+      <div className="flex items-center gap-3.5 mb-2.5">
+        <div className="icon-box h-12 w-12 shadow-xs">
+          <Library className="w-6 h-6" strokeWidth={1.9} />
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+        <h1 className="page-title">
           {heading}
         </h1>
       </div>
-      <div className="flex justify-between items-center">
-        <p className="text-muted text-sm md:text-base ">
+      <div className="flex justify-between items-center gap-3">
+        <p className="text-muted text-sm md:text-base">
           Access and download your important documents
         </p>
         {tag && (
-          <span className="text-[10px] md:text-sm px-3 w-28 text-center md:w-fit py-1 bg-bg2 rounded-full border border-border text-muted">
+          <span className="badge-soft shrink-0 text-muted text-[11px] md:text-xs px-3">
             {total} {total === 1 ? tag : tag}
           </span>
         )}

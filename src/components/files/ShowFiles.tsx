@@ -63,18 +63,20 @@ const ShowFiles = ({ files }: FilesPageProps) => {
   console.log("Result", subject);
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-8">
+    <div className="min-h-screen text-foreground px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header heading={heading} tag="files" total={filteredPdfs.length} />
 
         {/* YouTube Recommendation Card */}
         {isNotesPage && (
-          <div className="dark:bg-bg2 rounded-xl p-4 flex items-center justify-between mt-4 mb-6 shadow-custom border border-border">
-            <div className="flex items-center space-x-3">
-              <FaYoutube color="red" size={30} />
-              <div>
-                <p className="text-sm text-muted">Recommended Channel</p>
-                <p className="text-base font-medium">
+          <div className="surface rounded-card overflow-hidden flex items-center justify-between gap-4 mt-4 mb-6 p-4 pr-5 animate-rise [animation-delay:40ms] bg-gradient-to-r from-[#EFEBE1]/70 via-card to-card dark:from-sunken">
+            <div className="flex items-center space-x-4 min-w-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-card">
+                <FaYoutube size={22} />
+              </div>
+              <div className="min-w-0">
+                <p className="eyebrow">Recommended Channel</p>
+                <p className="text-base font-bold tracking-snug truncate">
                   {YtChannel}
                 </p>
               </div>
@@ -83,7 +85,7 @@ const ShowFiles = ({ files }: FilesPageProps) => {
               href={YtLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold"
+              className="btn-ink h-9 px-4 shrink-0"
             >
               Watch
             </Link>
@@ -96,7 +98,7 @@ const ShowFiles = ({ files }: FilesPageProps) => {
           onSearchChange={setSearchQuery}
         />
 
-        <div className="space-y-4">
+        <div className="stagger space-y-3">
           {filteredPdfs.map((pdf: Pdf, index: number) => (
             <PdfCard key={index} {...pdf} />
           ))}

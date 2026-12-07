@@ -17,20 +17,20 @@ const SubjectCard: React.FC<SubjectCardProps> = ({ folder, branch }) => {
       : `${slugifiedName}`;
 
   return (
-    <Link href={{ pathname: path, query: { folderId: folder.id } }}>
-      <div className="shadow-custom dark:bg-bg2 rounded-lg p-6  transition-all duration-300">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="p-2 bg-bg2 dark:bg-zinc-800 border border-border rounded-lg  transition-colors">
-              <NotebookPenIcon className={`w-6 h-6`} />
+    <Link href={{ pathname: path, query: { folderId: folder.id } }} className="surface-link group">
+      <div className="px-5 py-4 md:px-6 md:py-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center space-x-4 min-w-0">
+            <div className="icon-box h-12 w-12 group-hover:bg-primary group-hover:border-primary group-hover:text-primary-foreground">
+              <NotebookPenIcon className={`w-6 h-6`} strokeWidth={1.9} />
             </div>
-            <div>
-              <h3 className="text-sm md:text-xl font-semibold sm:text-2xl text-foreground mb-1">
+            <div className="min-w-0">
+              <h3 className="text-sm md:text-lg font-semibold tracking-snug text-foreground">
                 {folder.name}
               </h3>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-muted transform group-hover:text-foreground group-hover:translate-x-1 transition-all" />
+          <ChevronRight className="w-5 h-5 shrink-0 text-faint transform group-hover:text-foreground group-hover:translate-x-1 transition-all duration-300 ease-glide" />
         </div>
       </div>
     </Link>

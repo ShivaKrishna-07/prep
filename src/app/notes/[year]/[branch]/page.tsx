@@ -39,14 +39,14 @@ const page = async ({ params }: NotesProps) => {
   const folders = await getFiles(path);
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-screen px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header
           heading={"Select your Subject"}
           tag="subjects"
           total={folders.length}
         />
-        <div className="flex flex-col gap-5">
+        <div className="stagger flex flex-col gap-3">
           {folders.map((folder) => (
             <SubjectCard
               branch={params.branch}

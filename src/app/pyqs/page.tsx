@@ -5,10 +5,10 @@ import { icons } from 'lucide-react';
 
 const page = () => {
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-screen px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header heading={"Select your College"} />
-        <div className="flex flex-col gap-5">
+        <div className="stagger flex flex-col gap-3">
           {colleges.map((college) => {
             const IconComponent = icons[college.icon as keyof typeof icons];
             return (

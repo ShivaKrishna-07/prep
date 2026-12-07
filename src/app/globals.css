@@ -2,20 +2,290 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
+/*
+ * Prep's look, taken from its pitch video: warm paper behind white cards, black ink, hairline borders, a muted
+ * grey for secondary text, Inter, soft lifting shadows, black pill badges, and one accent, a highlighter yellow
+ * swept behind the words that matter. Colours are RGB channels so Tailwind can add opacity (bg-card/80).
+ */
+@layer base {
+  :root {
+    --background: 250 248 243;
+    --card: 255 255 255;
+    --bg2: 248 248 248;
+    --bg3: 39 39 42;
+    --foreground: 10 10 10;
+    --muted: 102 102 102;
+    --faint: 154 154 154;
+    --border: 236 236 236;
+    --primary: 10 10 10;
+    --primary-foreground: 255 255 255;
+    --accent: 244 242 236;
+    --ring: 10 10 10;
+    --destructive: 215 38 43;
+    --marker: 255 216 77;
+    --marker-soft: 255 243 196;
+    --marker-alpha: 0.95;
+    --glow: 255 241 201;
+    --glow-alpha: 0.6;
+    --rule: rgba(40, 48, 70, 0.045);
+
+    --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.05);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 3px 10px rgba(0, 0, 0, 0.09);
+    --shadow-hover: 0 2px 4px rgba(20, 20, 20, 0.04), 0 14px 30px rgba(20, 20, 20, 0.1);
+    --shadow-lift: 0 30px 70px rgba(20, 20, 20, 0.13), 0 8px 20px rgba(20, 20, 20, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 0 0% 4%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 27% 94%;
+    --sidebar-accent-foreground: 0 0% 4%;
+    --sidebar-border: 0 0% 92.5%;
+    --sidebar-ring: 0 0% 4%;
+  }
+
+  .dark {
+    --background: 13 13 12;
+    --card: 23 23 22;
+    --bg2: 30 30 28;
+    --bg3: 39 39 42;
+    --foreground: 238 238 234;
+    --muted: 161 161 155;
+    --faint: 110 110 105;
+    --border: 42 42 39;
+    --primary: 238 238 234;
+    --primary-foreground: 13 13 12;
+    --accent: 36 36 34;
+    --ring: 238 238 234;
+    --destructive: 240 82 79;
+    --marker: 255 216 77;
+    --marker-soft: 58 50 23;
+    --marker-alpha: 0.35;
+    --glow: 255 216 77;
+    --glow-alpha: 0.05;
+    --rule: rgba(255, 255, 255, 0.025);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 3px 10px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 14px 30px rgba(0, 0, 0, 0.45);
+    --shadow-lift: 0 30px 70px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    --sidebar-background: 60 2% 9%;
+    --sidebar-foreground: 60 7% 92%;
+    --sidebar-primary: 60 7% 92%;
+    --sidebar-primary-foreground: 60 4% 5%;
+    --sidebar-accent: 60 3% 14%;
+    --sidebar-accent-foreground: 60 7% 92%;
+    --sidebar-border: 60 4% 16%;
+    --sidebar-ring: 60 7% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The paper: a soft warm light from the top, and a white one low on the right */
+  body {
+    @apply bg-background text-foreground antialiased;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(60% 45% at 28% -8%, rgb(var(--glow) / var(--glow-alpha)), transparent 70%),
+      radial-gradient(50% 45% at 100% 100%, rgb(var(--card) / 0.6), transparent 70%);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Its faint ruled lines, fading out towards the edges */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 38px, var(--rule) 38px, var(--rule) 39px);
+    -webkit-mask-image: radial-gradient(75% 70% at 50% 40%, black 30%, transparent 92%);
+    mask-image: radial-gradient(75% 70% at 50% 40%, black 30%, transparent 92%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgb(var(--marker));
+    color: #0a0a0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring) / 0.5);
+    outline-offset: 2px;
+  }
+}
+
+/* The app's own pieces, rebuilt the way the video draws them */
+@layer components {
+  /* A card: white, a hairline border, the soft shadow */
+  .surface {
+    @apply rounded-card border border-line bg-card text-foreground shadow-card;
+  }
+
+  /* A card you can open: it lifts on hover and gives a little on press */
+  .surface-link {
+    @apply block rounded-card border border-line bg-card text-foreground shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-glide hover:-translate-y-0.5 hover:border-foreground/10 hover:shadow-hover active:translate-y-0 active:scale-[0.99] active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* The icon box: a sunken square with a hairline border */
+  .icon-box {
+    @apply flex shrink-0 items-center justify-center rounded-box border border-line bg-sunken text-foreground transition-colors duration-200;
+  }
+
+  /* A black pill badge ("4×") and its soft twin */
+  .badge-ink {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold leading-5 tracking-[-0.01em] text-primary-foreground tabular-nums;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-line bg-sunken px-2.5 py-0.5 text-xs font-semibold leading-5 tracking-[-0.01em] text-foreground tabular-nums;
+  }
+
+  /* Buttons: a black pill, an outlined pill, a round icon button */
+  .btn-ink {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold tracking-[-0.01em] text-primary-foreground shadow-xs transition-[transform,background-color,box-shadow] duration-200 ease-spring hover:bg-primary/85 hover:shadow-hover active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .btn-outline {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-5 text-sm font-semibold tracking-[-0.01em] text-foreground shadow-xs transition-[transform,background-color,border-color] duration-200 ease-spring hover:border-foreground/15 hover:bg-accent active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-card text-foreground shadow-xs transition-[transform,background-color,border-color] duration-200 ease-spring hover:border-foreground/15 hover:bg-accent active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* A form field: an icon and its input or select inside one hairline box */
+  .field {
+    @apply flex h-11 items-center gap-2.5 rounded-box border border-line bg-card px-3.5 text-sm text-foreground shadow-xs transition-[border-color,box-shadow] duration-200 focus-within:border-foreground/30 focus-within:ring-4 focus-within:ring-ring/[0.07];
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-muted;
+  }
+
+  /* A small spaced-out label above a value ("VIDEOS") */
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .page-title {
+    @apply text-3xl font-extrabold leading-[1.05] tracking-title text-foreground md:text-4xl;
+  }
+
+  /* The highlighter, swept left to right behind the words that matter */
+  .marker {
+    margin: 0 -0.1em;
+    padding: 0 0.1em;
+    border-radius: 0.1em 0.18em 0.12em 0.2em;
+    background-image: linear-gradient(rgb(var(--marker) / var(--marker-alpha)), rgb(var(--marker) / var(--marker-alpha)));
+    background-repeat: no-repeat;
+    background-position: 0 92%;
+    background-size: 100% 0.6em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: marker-sweep 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Loading placeholders: a light that runs across a hairline-grey block */
+  .skeleton {
+    background-color: rgb(var(--border) / 0.7);
+    background-image: linear-gradient(90deg, transparent 0%, rgb(var(--card) / 0.7) 50%, transparent 100%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Lists arrive one card after another */
+  .stagger > * {
+    @apply animate-rise;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .stagger > *:nth-child(6) { animation-delay: 200ms; }
+  .stagger > *:nth-child(7) { animation-delay: 240ms; }
+  .stagger > *:nth-child(8) { animation-delay: 280ms; }
+  .stagger > *:nth-child(n + 9) { animation-delay: 320ms; }
+
+  /* Chat answers come as Markdown; the typography plugin isn't installed, so this is its light version */
+  .prose {
+    @apply text-[15px] leading-relaxed text-foreground;
+  }
+  .prose > * + * {
+    @apply mt-3;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    @apply mt-5 font-bold tracking-snug;
+  }
+  .prose h1 { @apply text-xl; }
+  .prose h2 { @apply text-lg; }
+  .prose h3,
+  .prose h4 { @apply text-base; }
+  .prose ul { @apply list-disc space-y-1 pl-5; }
+  .prose ol { @apply list-decimal space-y-1 pl-5; }
+  .prose li::marker { @apply text-faint; }
+  .prose strong { @apply font-bold; }
+  .prose a { @apply font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground; }
+  .prose code { @apply rounded-md border border-line bg-sunken px-1.5 py-0.5 text-[0.9em]; }
+  .prose pre { @apply overflow-x-auto rounded-box border border-line bg-sunken p-4 text-[13px]; }
+  .prose pre code { @apply border-0 bg-transparent p-0; }
+  .prose blockquote { @apply border-l-2 border-marker pl-4 text-muted; }
+  .prose hr { @apply border-line; }
+  .prose table { @apply w-full border-collapse text-sm; }
+  .prose th,
+  .prose td { @apply border border-line px-3 py-1.5 text-left; }
+  .prose th { @apply bg-sunken font-semibold; }
+}
+
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 0.6em;
+  }
+  to {
+    background-size: 100% 0.6em;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgb(var(--foreground) / 0.14);
+  border: 2px solid transparent;
+  background-clip: padding-box;
   border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--foreground) / 0.26);
+  background-clip: padding-box;
 }
 
 @keyframes floating {
@@ -39,51 +309,13 @@ body {
   animation-iteration-count: infinite;
 }
 
-@layer base {
-  :root {
-    --background: #ffffff;
-    --bg2: #f8f8f8;
-    --bg3: #27272a ;
-    --foreground: #000000;
-    --border: #ececec;
-    --muted: hsl(0deg 0% 40%);
-    --shadow-custom: 0 3px 10px rgba(0, 0, 0, 0.2);
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  .dark {
-    --background: #000000;
-    --bg2: #222222;
-    --foreground: #eeeeee;
-    --border: #27272a;
-    --muted: #bdbdbd;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-* {
-  scroll-behavior: smooth;
 }

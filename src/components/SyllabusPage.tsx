@@ -42,12 +42,12 @@ const SyllabusPage = () => {
   const filteredBranches = filterBranches(branches, searchQuery);
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-8">
+    <div className="min-h-screen text-foreground px-5 py-8 md:p-10">
       <div className="max-w-3xl mx-auto">
         <Header heading={'Select your Branch'} tag="branches" total={filteredBranches.length} />
         <SearchBar placeholder="Search branch" searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
-        <div className="flex flex-col gap-5">
+        <div className="stagger flex flex-col gap-3">
           {filteredBranches.map((branch: Branch) => {
             const IconComponent = icons[branch.icon as keyof typeof icons];
             return (
