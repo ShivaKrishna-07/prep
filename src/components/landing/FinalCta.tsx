@@ -4,7 +4,7 @@
 // rises with the highlighter on "exam", the app's own line settles underneath, then the two actions.
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EASE, Mark, Marker, useStill } from "./kit";
 import { BTN } from "./styles";
 
@@ -56,12 +56,6 @@ export function FinalCta() {
             Open the library
           </Link>
         </motion.div>
-        <Link href="/demo" className="group mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-muted transition-colors hover:text-foreground">
-          <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 ease-spring group-hover:scale-110">
-            <Play size={10} fill="currentColor" className="ml-px" />
-          </span>
-          Or see Prep in action first
-        </Link>
       </div>
     </section>
   );

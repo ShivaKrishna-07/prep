@@ -1,6 +1,4 @@
 // Prep's quick product overview, in a frame. Only its poster loads until someone presses play.
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { VIDEO } from "./content";
 import { Marker } from "./kit";
@@ -23,11 +21,6 @@ export function VideoOverview() {
         <div className="relative rounded-[30px] border border-line bg-card p-2 shadow-lift sm:p-2.5">
           <VideoPlayer src={VIDEO.src} poster={VIDEO.poster} big label={`See Prep in action · ${VIDEO.length}`} title="Prep product video" className="aspect-video rounded-[22px]" />
         </div>
-      </Reveal>
-      <Reveal className="mt-6 flex justify-center">
-        <Link href="/demo" className="group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[14px] font-semibold text-muted transition-colors hover:text-foreground">
-          Open the video on its own page <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </Link>
       </Reveal>
     </section>
   );
