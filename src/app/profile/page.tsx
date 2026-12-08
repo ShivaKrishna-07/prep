@@ -170,7 +170,7 @@ const InfoField = ({
       <input
         type="text"
         value={value}
-        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
         readOnly
       />
     </div>

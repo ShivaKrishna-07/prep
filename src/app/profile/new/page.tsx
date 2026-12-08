@@ -138,7 +138,7 @@ export default function NewProfilePage() {
                       name="collegeName"
                       value={formData.collegeName}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
                     >
                       <option value="Vignana Bharathi Institute of technology">Vignana Bharathi Institute of technology</option>
                       <option value="other">Other</option>
@@ -157,7 +157,7 @@ export default function NewProfilePage() {
                         value={formData.collegeOther}
                         onChange={handleChange}
                         placeholder="Enter your college name"
-                        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+                        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
                         required={isOtherCollege}
                       />
                     </div>
@@ -172,7 +172,7 @@ export default function NewProfilePage() {
                       name="department"
                       value={formData.department}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
                     >
                       <option value="CSE">CSE</option>
                       <option value="IT">IT</option>
@@ -195,7 +195,7 @@ export default function NewProfilePage() {
                       name="year"
                       value={formData.year}
                       onChange={handleChange}
-                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+                      className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
                     >
                       <option value="1st year">1st year</option>
                       <option value="2nd year">2nd year</option>
@@ -242,7 +242,7 @@ const InfoField = ({
       <input
         type="text"
         value={value}
-        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [ placeholder:text-faint read-only:text-muted":is(select)]:cursor-pointer"
+        className="w-full bg-transparent border-none outline-none text-[15px] text-foreground placeholder:text-faint cursor-text [&:is(select)]:cursor-pointer"
         readOnly={readOnly}
       />
     </div>
