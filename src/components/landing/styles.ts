@@ -1,7 +1,7 @@
 // Class strings the landing and /demo share. Kept out of the "use client" files so server pages can read them
 // as plain strings (a server page importing a value from a client file only gets a reference to it).
 
-export const EYEBROW = "text-[12px] font-extrabold uppercase tracking-[0.16em] text-muted";
+export const EYEBROW = "text-[13px] font-semibold text-muted";
 
 /** The big buttons: the black pill and the hairline one beside it */
 export const BTN = {

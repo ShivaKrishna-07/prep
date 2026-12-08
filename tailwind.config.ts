@@ -13,6 +13,10 @@ const config = {
   ],
   theme: {
   	extend: {
+      fontFamily: {
+        sans: ['var(--font-prep-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-prep-display)', 'Georgia', 'serif'],
+      },
   		colors: {
   			border: tone('border'),
   			line: tone('border'),
@@ -103,17 +107,11 @@ const config = {
   				from: { backgroundPosition: '200% 0' },
   				to: { backgroundPosition: '-200% 0' }
   			},
-  			// The landing's strips: two copies side by side, moved by one copy's width
-  			marquee: {
-  				from: { transform: 'translateX(0)' },
-  				to: { transform: 'translateX(-50%)' }
-  			}
   		},
   		animation: {
   			rise: 'rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
   			fade: 'fade 0.4s ease-out both',
-  			shimmer: 'shimmer 1.6s linear infinite',
-  			marquee: 'marquee var(--marquee-duration, 60s) linear infinite'
+        shimmer: 'shimmer 1.6s linear infinite',
   		}
   	}
   },

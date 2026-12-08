@@ -1,4 +1,4 @@
-// The handwriting on the landing's answer sheet and lecture board, as in the pitch film (Caveat). Loaded only by
+// The handwriting on the landing's answer sheet and lecture board (Caveat). Loaded only by
 // the pages that use it.
 import { Caveat } from "next/font/google";
 

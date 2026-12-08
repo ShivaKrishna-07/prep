@@ -1,7 +1,6 @@
 "use client";
 
-// The landing's shared pieces, rebuilt from the pitch film's ui.tsx so they live in the page: the P mark and
-// wordmark, the highlighter, numbers that count, the app's window and navbar, a phone, a frame with a light
+// The landing's shared pieces: the P mark and wordmark, the highlighter, the app's window and navbar, a phone, a frame with a light
 // running round its edge, the heat scale, a cursor, and the beat clock every live picture runs on. The clock plays
 // only while its picture is on screen, loops, and for anyone who prefers less motion it rests on the picture's
 // fullest moment.
@@ -28,7 +27,7 @@ export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const GLIDE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const POP = { type: "spring", stiffness: 420, damping: 24 } as const;
 
-/** How often a topic is asked, cold to hot (the film's scale); text on it is always ink */
+/** How often a topic is asked, cold to hot; text on each heat color stays legible */
 export const HEAT = ["#FFF1BF", "#FFE07A", "#FFC93D", "#FFA235", "#F7712E", "#E8452C"];
 export const heatOf = (n: number) => HEAT[Math.max(0, Math.min(HEAT.length - 1, n - 2))];
 /** A cell nobody asked about */
@@ -71,17 +70,6 @@ export function useTyped(text: string, active: boolean, done: boolean, ms = 55) 
   }, [active, text, ms]);
   return done ? text.length : n;
 }
-
-/** A clock counting down from `from` seconds, one second at a time */
-export function useCountdown(from: number) {
-  const [left, setLeft] = useState(from);
-  useEffect(() => {
-    const id = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : from)), 1000);
-    return () => clearInterval(id);
-  }, [from]);
-  return left;
-}
-export const hms = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 /**
  * The highlighter, swept left to right behind the words that matter. With `on` it follows the picture's beats;
@@ -194,27 +182,11 @@ export function Window({ children, nav = true, url = "prep", active, className =
   );
 }
 
-/** A light running round an edge; put it inside a rounded, overflow-hidden box with a little padding */
-export function EdgeLight({ speed = 7, size = "250%" }: { speed?: number; size?: string }) {
-  return (
-    <span
-      aria-hidden
-      className="pointer-events-none absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 animate-spin motion-reduce:animate-none"
-      style={{
-        width: size,
-        animationDuration: `${speed}s`,
-        background: "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgb(var(--marker)) 300deg, #FFA235 335deg, transparent 360deg)",
-      }}
-    />
-  );
-}
-
-/** A card with the highlighter's light running round its edge */
+/** A quiet frame for the live product previews */
 export function Frame({ children, className = "", inner = "p-4 sm:p-6" }: { children: ReactNode; className?: string; inner?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[28px] bg-line p-[1.5px] shadow-lift ${className}`}>
-      <EdgeLight />
-      <div className={`relative rounded-[26.5px] bg-card ${inner}`}>{children}</div>
+    <div className={`overflow-hidden rounded-[24px] border border-line bg-card shadow-card ${className}`}>
+      <div className={`bg-card ${inner}`}>{children}</div>
     </div>
   );
 }
@@ -247,9 +219,4 @@ export function HeatBadge({ n, heat = n, className = "" }: { n: number; heat?: n
       {n}×
     </span>
   );
-}
-
-/** A "New" tag for the features Prep is adding */
-export function NewTag({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full bg-marker px-2 py-0.5 text-[10.5px] font-extrabold uppercase leading-4 tracking-[0.08em] text-[#0A0A0A] ${className}`}>New</span>;
 }

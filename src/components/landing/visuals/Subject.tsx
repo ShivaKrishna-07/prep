@@ -1,6 +1,6 @@
 "use client";
 
-// The subject page both the library and the heatmap show, as the film draws it from the app: where you are,
+// The subject page both the library and the heatmap show: where you are,
 // Operating Systems, its tabs, and the Notes tab's unit PDFs beside the subject's lecture videos.
 import { useId } from "react";
 import { motion } from "framer-motion";

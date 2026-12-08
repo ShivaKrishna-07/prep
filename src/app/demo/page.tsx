@@ -7,12 +7,12 @@ import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Nav } from "@/components/landing/Nav";
 import { Footer } from "@/components/landing/Footer";
 import { VIDEO } from "@/components/landing/content";
-import { Calm, Marker } from "@/components/landing/kit";
+import { Calm } from "@/components/landing/kit";
 import { BTN } from "@/components/landing/styles";
 
-const TITLE = "See Prep in one minute";
+const TITLE = "See Prep in action";
 const DESCRIPTION =
-  "The night before an exam, with Prep: notes, syllabus and past papers in one place, the syllabus heatmap, tonight's plan, jump-to-the-minute lectures, answer marking and Prof Mode.";
+  "A quick tour of Prep's library and study tools: topic patterns, focused planning, lecture moments, answer feedback, and oral revision.";
 
 export const metadata: Metadata = {
   title: `${TITLE} · Prep`,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     type: "video.other",
-    images: [{ url: VIDEO.poster, width: 1920, height: 1080, alt: "Prep: the exam is tomorrow at 10 AM" }],
+    images: [{ url: VIDEO.poster, width: 1920, height: 1080, alt: "Prep's study library and planning tools" }],
     videos: [{ url: VIDEO.src, width: 1920, height: 1080, type: "video/mp4" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [VIDEO.poster] },
@@ -37,33 +37,28 @@ const LINKS = [
 export default function Demo() {
   return (
     <Calm>
-      <div className="relative overflow-x-clip">
+      <div className="prep-landing relative overflow-x-clip">
         <Nav base="/" />
         <main>
           {/* The first screen: a short title, then the product video */}
           <section className="demo-stage relative flex flex-col items-center justify-center px-4 pb-5 sm:px-6">
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="absolute -left-48 -top-48 size-[700px] rounded-full bg-marker-soft opacity-80 blur-[140px] dark:bg-marker/[0.07] dark:opacity-100" />
-              <div className="absolute -right-48 bottom-0 size-[600px] rounded-full bg-[#FFE6C7] opacity-50 blur-[150px] dark:bg-white/[0.03] dark:opacity-100" />
-            </div>
             <div className="relative flex h-16 flex-col items-center justify-end text-center">
-              <span className="text-[11px] font-extrabold uppercase leading-4 tracking-[0.16em] text-muted">Prep in a minute · {VIDEO.length}</span>
+              <span className="text-[12px] font-semibold leading-4 text-muted">Prep · product video · {VIDEO.length}</span>
               <h1 className="mt-1.5 text-[28px] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-[34px]">
-                Prep knows your <Marker on delay={0.4}>exam.</Marker>
+                See Prep in action.
               </h1>
             </div>
             <div className="demo-video relative mt-5">
-              <div aria-hidden className="absolute -inset-6 rounded-[40px] opacity-90 blur-2xl dark:opacity-30" style={{ background: "radial-gradient(60% 60% at 50% 50%, rgb(var(--marker-soft)), transparent 75%)" }} />
-              <VideoPlayer src={VIDEO.src} poster={VIDEO.poster} preload="metadata" big label={`Watch Prep · ${VIDEO.length}`} title="Prep product video" className="relative aspect-video w-full rounded-[18px] shadow-lift ring-1 ring-line sm:rounded-[22px]" />
+              <VideoPlayer src={VIDEO.src} poster={VIDEO.poster} preload="metadata" big label={`Watch Prep · ${VIDEO.length}`} title="Prep product video" className="aspect-video w-full rounded-[18px] shadow-lift ring-1 ring-line sm:rounded-[22px]" />
             </div>
           </section>
 
-          {/* What next */}
+          {/* Explore the library */}
           <section className="px-5 py-20 sm:px-8 sm:py-28">
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-              <h2 className="text-balance text-[34px] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">Other apps know your notes. Prep knows your exam.</h2>
+              <h2 className="text-balance text-[34px] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">Start with the subject in front of you.</h2>
               <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
-                Notes, syllabus and past papers for your university, your branch and your subject, and AI that finds the questions your exam keeps asking.
+                Find notes, syllabus, and past papers for your university, branch, and subject, then use Prep&apos;s tools to plan what to study next.
               </p>
               <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
                 <Link href="/sign-up" className={BTN.ink}>

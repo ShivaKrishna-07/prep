@@ -1,62 +1,36 @@
-"use client";
-
-// The last word, as the film ends: the mark springs open, the wordmark slides out beside it, "Know your exam."
-// rises with the highlighter on "exam", the app's own line settles underneath, then the two actions.
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { EASE, Mark, Marker, useStill } from "./kit";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { Mark, Marker } from "./kit";
+import { Reveal } from "./section";
 import { BTN } from "./styles";
 
-const WORDS = ["Know", "your"];
-
 export function FinalCta() {
-  const still = useStill();
-  const view = { once: true, margin: "-100px" } as const;
   return (
-    <section className="relative overflow-hidden px-5 py-28 sm:px-8 sm:py-40">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 blur-[120px] dark:opacity-30" style={{ background: "radial-gradient(closest-side, rgb(var(--marker-soft)), transparent)" }} />
-      </div>
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-        <div className="flex items-center gap-4">
-          <motion.span initial={still ? false : { scale: 0.3, rotate: -12 }} whileInView={{ scale: 1, rotate: 0 }} viewport={view} transition={{ type: "spring", stiffness: 210, damping: 11 }}>
-            <Mark size={64} className="shadow-lift" />
-          </motion.span>
-          <motion.span
-            className="text-[52px] font-extrabold leading-none tracking-[-0.045em]"
-            initial={still ? false : { opacity: 0, x: -24, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={view}
-            transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
-          >
-            Prep
-          </motion.span>
+    <section className="px-5 py-20 sm:px-8 sm:py-28">
+      <Reveal className="mx-auto max-w-6xl border-y border-line py-10 sm:py-14">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
+          <div className="flex items-start gap-4 sm:gap-5">
+            <Mark size={44} className="mt-1 shadow-card" />
+            <div className="min-w-0">
+              <p className="eyebrow">Prep for your next study session</p>
+              <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(2.2rem,4.7vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em]">
+                Make the next <Marker>hour count.</Marker>
+              </h2>
+              <p className="mt-4 max-w-[50ch] text-[15px] leading-7 text-muted sm:text-base">
+                Start with the library, then open the study tools when you need them.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+            <Link href="/sign-up" className={BTN.ink}>
+              Get started <ArrowRight size={17} />
+            </Link>
+            <Link href="/notes" className={BTN.outline}>
+              <BookOpen size={16} /> Open the library
+            </Link>
+          </div>
         </div>
-
-        <h2 className="mt-10 flex flex-wrap justify-center gap-x-[0.24em] text-[60px] font-extrabold leading-[0.95] tracking-[-0.055em] sm:text-[96px] md:text-[128px]">
-          {WORDS.map((w, i) => (
-            <motion.span key={w} className="inline-block" initial={still ? false : { opacity: 0, y: 40, filter: "blur(10px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={view} transition={{ duration: 0.8, delay: 0.4 + i * 0.08, ease: EASE }}>
-              {w}
-            </motion.span>
-          ))}
-          <motion.span className="inline-block" initial={still ? false : { opacity: 0, y: 40, filter: "blur(10px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={view} transition={{ duration: 0.8, delay: 0.56, ease: EASE }}>
-            <Marker delay={1.1}>exam.</Marker>
-          </motion.span>
-        </h2>
-        <motion.p className="mt-6 text-[22px] font-semibold tracking-[-0.02em] text-muted sm:text-[26px]" initial={still ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={view} transition={{ duration: 0.7, delay: 1.2, ease: EASE }}>
-          Explore. Learn. Ace.
-        </motion.p>
-
-        <motion.div className="mt-10 flex flex-col items-center gap-3 sm:flex-row" initial={still ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={view} transition={{ duration: 0.7, delay: 1.35, ease: EASE }}>
-          <Link href="/sign-up" className={BTN.ink}>
-            Get started <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-          <Link href="/notes" className={BTN.outline}>
-            Open the library
-          </Link>
-        </motion.div>
-      </div>
+      </Reveal>
     </section>
   );
 }

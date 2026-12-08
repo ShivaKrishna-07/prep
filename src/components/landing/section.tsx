@@ -13,10 +13,10 @@ export function Reveal({ children, delay = 0, y = 28, className, as = "div" }: {
   return (
     <Tag
       className={className}
-      initial={still ? false : { opacity: 0, y, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={still ? false : { opacity: 0, y: Math.min(y, 12) }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
     >
       {children}
     </Tag>
@@ -27,11 +27,11 @@ export function SectionHead({ eyebrow, title, lead, center = true, className = "
   return (
     <Reveal className={`flex flex-col gap-4 ${center ? "mx-auto max-w-3xl items-center text-center" : "max-w-2xl"} ${className}`}>
       <span className={`inline-flex items-center gap-2 ${EYEBROW}`}>
-        <span aria-hidden className="h-[3px] w-5 rounded-full bg-marker" />
+        <span aria-hidden className="h-px w-8 bg-marker" />
         {eyebrow}
       </span>
-      <h2 className="text-balance text-[38px] font-extrabold leading-[1.02] tracking-[-0.045em] text-foreground sm:text-5xl md:text-[60px]">{title}</h2>
-      {lead && <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted">{lead}</p>}
+      <h2 className="font-display text-balance text-[clamp(2.5rem,5.5vw,4.7rem)] font-medium leading-[0.98] tracking-[-0.045em] text-foreground">{title}</h2>
+      {lead && <p className="max-w-[52ch] text-pretty text-[17px] leading-7 text-muted sm:text-[18px]">{lead}</p>}
     </Reveal>
   );
 }

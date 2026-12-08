@@ -1,6 +1,6 @@
 "use client";
 
-// The syllabus heatmap, from the film's Heatmap scene: Operating Systems' topics against the last eight papers.
+// The syllabus heatmap: Operating Systems' topics against the last eight papers.
 // The cells light up paper by paper, each topic's count lands as Prep's black badge, the topics re-sort hottest
 // first, and the hottest one gets its callout: asked in 7 of the last 8 papers. With `page`, the subject page's
 // header and tabs sit above it, as in the app.

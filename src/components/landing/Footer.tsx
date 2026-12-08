@@ -1,5 +1,4 @@
-// The landing's links: its sections (from /demo they go back home, `base="/"`), the library's real pages, the
-// account, and the code on GitHub.
+// The landing's sections, library pages, account links, and project repository.
 import Link from "next/link";
 import { Logo } from "./kit";
 
@@ -7,9 +6,8 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   {
     title: "Prep",
     links: [
-      { label: "New features", href: "#tonight", section: true },
-      { label: "Already in Prep", href: "#features", section: true },
-      { label: "Product video", href: "/demo" },
+      { label: "Study flow", href: "#tonight", section: true },
+      { label: "Platform features", href: "#features", section: true },
     ],
   },
   {

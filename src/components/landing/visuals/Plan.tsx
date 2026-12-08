@@ -1,6 +1,6 @@
 "use client";
 
-// Tonight's plan, from the film's Plan scene: "I have 5 hours" typed into Prep, five hours dropping in biggest
+// Tonight's plan: "I have 5 hours" typed into Prep, five hours dropping in biggest
 // marks first, then a card showing how much of the paper that covers on the JNTUH pattern (Part A's ten 1-mark
 // parts, Part B's five either/or pairs), filling as each hour is ticked off.
 import { motion } from "framer-motion";

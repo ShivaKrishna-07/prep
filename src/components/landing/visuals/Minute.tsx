@@ -1,6 +1,6 @@
 "use client";
 
-// Jump to the minute, from the film's Minute scene: stuck on a question, one press and the lecture plays from
+// Jump to the minute: stuck on a question, one press and the lecture plays from
 // 1:42:10, the minute that explains it. The 3:04:12 timeline zooms into those three minutes, then pulls back out so
 // the three hours it skipped are plain to see.
 import { useEffect } from "react";

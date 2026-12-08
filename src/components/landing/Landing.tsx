@@ -1,13 +1,10 @@
-// The landing, for visitors who aren't signed in: the promise, the night before, the product video, the library,
-// new features as one night, what Prep already does, and the final call to action.
+// The public landing: a clear introduction, the library, a focused study flow, the platform tools, and a short demo.
 import { Nav } from "./Nav";
 import { Hero } from "./Hero";
-import { Strips } from "./Strips";
-import { Night } from "./Night";
-import { VideoOverview } from "./VideoOverview";
 import { Library } from "./Library";
 import { Tonight } from "./Tonight";
 import { Features } from "./Features";
+import { VideoOverview } from "./VideoOverview";
 import { FinalCta } from "./FinalCta";
 import { Footer } from "./Footer";
 import { Calm } from "./kit";
@@ -19,12 +16,10 @@ export function Landing() {
         <Nav />
         <main>
           <Hero />
-          <Strips />
-          <Night />
-          <VideoOverview />
           <Library />
           <Tonight />
           <Features />
+          <VideoOverview />
           <FinalCta />
         </main>
         <Footer />

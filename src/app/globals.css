@@ -3,31 +3,30 @@
 @tailwind utilities;
 
 /*
- * Prep's look: warm paper behind white cards, black ink, hairline borders, a muted
- * grey for secondary text, Inter, soft lifting shadows, black pill badges, and one accent, a highlighter yellow
- * swept behind the words that matter. Colours are RGB channels so Tailwind can add opacity (bg-card/80).
+ * Prep's look: study-paper neutrals, ink, and a restrained amber mark.
+ * Colours are RGB channels so Tailwind can add opacity (bg-card/80).
  */
 @layer base {
   :root {
-    --background: 250 248 243;
-    --card: 255 255 255;
-    --bg2: 248 248 248;
+    --background: 248 246 239;
+    --card: 255 254 250;
+    --bg2: 242 239 229;
     --bg3: 39 39 42;
-    --foreground: 10 10 10;
-    --muted: 102 102 102;
-    --faint: 154 154 154;
-    --border: 236 236 236;
-    --primary: 10 10 10;
+    --foreground: 37 39 36;
+    --muted: 99 100 93;
+    --faint: 143 143 132;
+    --border: 225 222 211;
+    --primary: 37 39 36;
     --primary-foreground: 255 255 255;
-    --accent: 244 242 236;
-    --ring: 10 10 10;
+    --accent: 239 235 223;
+    --ring: 37 39 36;
     --destructive: 215 38 43;
-    --marker: 255 216 77;
-    --marker-soft: 255 243 196;
-    --marker-alpha: 0.95;
-    --glow: 255 241 201;
-    --glow-alpha: 0.6;
-    --rule: rgba(40, 48, 70, 0.045);
+    --marker: 222 173 83;
+    --marker-soft: 246 229 192;
+    --marker-alpha: 0.6;
+    --glow: 233 218 177;
+    --glow-alpha: 0.38;
+    --rule: rgba(67, 63, 48, 0.05);
 
     --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.05);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 3px 10px rgba(0, 0, 0, 0.09);
@@ -58,10 +57,10 @@
     --accent: 36 36 34;
     --ring: 238 238 234;
     --destructive: 240 82 79;
-    --marker: 255 216 77;
-    --marker-soft: 58 50 23;
+    --marker: 224 174 82;
+    --marker-soft: 63 48 24;
     --marker-alpha: 0.35;
-    --glow: 255 216 77;
+    --glow: 224 174 82;
     --glow-alpha: 0.05;
     --rule: rgba(255, 255, 255, 0.025);
 
@@ -93,13 +92,13 @@
   /* The paper: a soft warm light from the top, and a white one low on the right */
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: var(--font-prep-sans), system-ui, sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     overflow-x: hidden;
     background-image:
-      radial-gradient(60% 45% at 28% -8%, rgb(var(--glow) / var(--glow-alpha)), transparent 70%),
-      radial-gradient(50% 45% at 100% 100%, rgb(var(--card) / 0.6), transparent 70%);
+      radial-gradient(60% 45% at 28% -8%, rgb(var(--glow) / var(--glow-alpha)), transparent 70%);
     background-attachment: fixed;
     text-rendering: optimizeLegibility;
   }
@@ -119,8 +118,7 @@
   .prep-landing {
     background-color: rgb(var(--background));
     background-image:
-      linear-gradient(90deg, transparent 0%, transparent 7.8%, rgb(var(--marker) / 0.13) 7.9%, transparent 8.05%, transparent 91.95%, rgb(var(--marker) / 0.1) 92.1%, transparent 92.2%),
-      radial-gradient(ellipse at 50% 0%, rgb(var(--glow) / var(--glow-alpha)), transparent 58%);
+      linear-gradient(90deg, transparent 0%, transparent 7.8%, rgb(var(--marker) / 0.13) 7.9%, transparent 8.05%, transparent 91.95%, rgb(var(--marker) / 0.1) 92.1%, transparent 92.2%);
     background-attachment: fixed;
   }
 
@@ -330,18 +328,6 @@
 .demo-video {
   width: min(100%, calc((100vh - 11.5rem) * 16 / 9));
   width: min(100%, calc((100svh - 11.5rem) * 16 / 9));
-}
-
-/* The landing's pinned story: its picture gives a little on short screens, so it always fits */
-@media (max-height: 820px) {
-  .fit-short {
-    transform: scale(0.9);
-  }
-}
-@media (max-height: 720px) {
-  .fit-short {
-    transform: scale(0.8);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

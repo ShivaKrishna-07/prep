@@ -1,6 +1,6 @@
 "use client";
 
-// Prof Mode, from the film's Prof scene: the bus to college, earbuds in. Prof Mode switches on, the professor's
+// Prof Mode: the bus to college, earbuds in. Prof Mode switches on, the professor's
 // voice moves the waveform, the likely questions arrive as speech with how often each was asked, and "You're
 // ready" lands as a tick.
 import { motion } from "framer-motion";

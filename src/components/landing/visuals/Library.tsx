@@ -1,6 +1,6 @@
 "use client";
 
-// The library, from the film's Library scene: the app's real path to a subject. A cursor picks JNTUH, CSE (one of
+// The library: the app's real path to a subject. A cursor picks JNTUH, CSE (one of
 // the nine branches), 2nd Year and Operating Systems, each pick joining the trail; then the subject page opens
 // with its tabs and the units' notes beside the lecture videos.
 import { useId } from "react";

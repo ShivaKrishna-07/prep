@@ -19,6 +19,7 @@ export function Nav({ base = "" }: { base?: string }) {
   }, []);
   // A link to a landing section goes home first from other pages
   const href = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
+  const links = base ? NAV.filter((item) => item.href !== "/demo") : NAV;
 
   return (
     <header
@@ -29,7 +30,7 @@ export function Nav({ base = "" }: { base?: string }) {
           <Logo size={30} />
         </Link>
         <div className="hidden items-center gap-1 lg:flex">
-          {NAV.map((n) => (
+          {links.map((n) => (
             <Link key={n.href} href={href(n.href)} className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-muted transition-colors duration-200 hover:bg-accent hover:text-foreground">
               {n.label}
             </Link>
@@ -51,7 +52,7 @@ export function Nav({ base = "" }: { base?: string }) {
       </nav>
       {open && (
         <div className="flex flex-col gap-1 border-t border-line bg-card/95 px-5 pb-6 pt-3 backdrop-blur-xl lg:hidden">
-          {NAV.map((n) => (
+          {links.map((n) => (
             <Link key={n.href} href={href(n.href)} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-semibold text-foreground/80 hover:bg-accent">
               {n.label}
             </Link>

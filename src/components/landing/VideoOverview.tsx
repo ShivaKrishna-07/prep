@@ -1,4 +1,4 @@
-// Prep's quick product overview, in a frame. Only its poster loads until someone presses play.
+// Prep's quick product overview. Only its poster loads until someone presses play.
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { VIDEO } from "./content";
 import { Marker } from "./kit";
@@ -8,17 +8,16 @@ export function VideoOverview() {
   return (
     <section id="video" className="scroll-mt-16 px-5 py-24 sm:px-8 sm:py-32">
       <SectionHead
-        eyebrow="Prep in a minute"
+        eyebrow={`Product video · ${VIDEO.length}`}
         title={
           <>
             From study time to <Marker>a clear plan.</Marker>
           </>
         }
+        lead="A short walkthrough of the library, study flow, and tools."
       />
-      <Reveal className="relative mx-auto mt-14 max-w-5xl">
-        {/* A warm light behind the frame */}
-        <div aria-hidden className="absolute -inset-8 rounded-[48px] opacity-90 blur-2xl dark:opacity-30" style={{ background: "radial-gradient(60% 60% at 50% 50%, rgb(var(--marker-soft)), transparent 70%)" }} />
-        <div className="relative rounded-[30px] border border-line bg-card p-2 shadow-lift sm:p-2.5">
+      <Reveal className="mx-auto mt-14 max-w-5xl">
+        <div className="rounded-[24px] border border-line bg-card p-1.5 shadow-lift sm:rounded-[28px] sm:p-2">
           <VideoPlayer src={VIDEO.src} poster={VIDEO.poster} big label={`See Prep in action · ${VIDEO.length}`} title="Prep product video" className="aspect-video rounded-[22px]" />
         </div>
       </Reveal>

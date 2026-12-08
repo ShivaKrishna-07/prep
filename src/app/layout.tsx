@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
 import { ThemeProvider } from "@/components/theme-provider";
 import ClientLayout from "./ClientLayout";
 
-const inter = Inter({ subsets: ["latin"] });
+const plexSans = IBM_Plex_Sans({ variable: "--font-prep-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const newsreader = Newsreader({ variable: "--font-prep-display", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "Prep",
@@ -23,10 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning={true}>
+      <body className={`${plexSans.variable} ${newsreader.variable}`} suppressHydrationWarning={true}>
         <ClerkProvider
           appearance={{
-            // Clerk's screens in Prep's own look: black ink, white cards, Inter, rounded corners
+            // Clerk's screens in Prep's own look: black ink, white cards, Plex Sans, rounded corners
             variables: {
               colorPrimary: "#0A0A0A",
               colorText: "#0A0A0A",

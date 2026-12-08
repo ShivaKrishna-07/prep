@@ -1,9 +1,9 @@
-// The landing's words in one place: plain, short, the night before an exam. No numbers we can't stand behind.
+// The landing's navigation and the real paths into Prep.
 
 export const NAV = [
-  { label: "Features", href: "#tonight" },
   { label: "Library", href: "#library" },
-  { label: "Product video", href: "#video" },
+  { label: "Study flow", href: "#tonight" },
+  { label: "Features", href: "#features" },
   { label: "Demo", href: "/demo" },
 ];
 

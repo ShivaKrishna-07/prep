@@ -1,6 +1,6 @@
 "use client";
 
-// Answer marking, from the film's Mark scene: an answer written by hand on ruled paper, snapped as a photo, then
+// Answer marking: an answer written by hand on ruled paper, snapped as a photo, then
 // marked the way an examiner would. Red ticks land beside the points that earn marks, 6/10 is stamped, and the
 // red pen asks for the diagram while Prep's card marks the two points that would have earned the rest.
 import { motion } from "framer-motion";
