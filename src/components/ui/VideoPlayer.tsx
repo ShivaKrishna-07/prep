@@ -1,14 +1,13 @@
 "use client";
 
 // Our own video controls, ported from Prodo's player: a big play button over the poster, then a seek bar, time,
-// sound, speed and full screen that fade while the video plays and the pointer rests. Added for Prep: a seek bar
+// sound and full screen that fade while the video plays and the pointer rests. Added for Prep: a seek bar
 // drawn in the highlighter yellow with what's buffered behind it, keys (space or K, arrows, M, F), double-click
 // for full screen, iPhone full screen, a spinner while it buffers and a replay at the end. The frame stays dark in
 // both themes, like any video.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Check, Gauge, Loader2, Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Loader2, Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 
-const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const ICON = "grid size-9 shrink-0 place-items-center rounded-lg text-white transition hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60";
 
@@ -45,9 +44,7 @@ export function VideoPlayer({
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [buffered, setBuffered] = useState(0);
-  const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
-  const [menu, setMenu] = useState(false);
   const [awake, setAwake] = useState(true);
 
   useEffect(() => {
@@ -101,7 +98,7 @@ export function VideoPlayer({
     wake();
   };
 
-  const show = !playing || awake || menu;
+  const show = !playing || awake;
   const played = duration ? (time / duration) * 100 : 0;
   const loaded = duration ? (buffered / duration) * 100 : 0;
 
@@ -212,31 +209,9 @@ export function VideoPlayer({
             <span className="px-1.5 text-xs font-semibold tabular-nums text-white">
               {clock(time)} / {clock(duration)}
             </span>
-            <button type="button" className={`${ICON} ml-auto w-auto gap-1.5 px-2.5 text-xs font-bold`} onClick={() => setMenu(!menu)} aria-label="Playback speed" aria-expanded={menu}>
-              <Gauge size={16} /> {speed === 1 ? "1×" : `${speed}×`}
-            </button>
             <button type="button" className={ICON} onClick={fullscreen} aria-label={full ? "Exit full screen" : "Full screen"}>
               {full ? <Minimize size={18} /> : <Maximize size={18} />}
             </button>
-            {menu && (
-              <div className="absolute bottom-11 right-10 z-10 min-w-36 rounded-xl border border-white/10 bg-black/90 p-1 text-sm text-white shadow-[0_20px_50px_rgba(0,0,0,0.4)] backdrop-blur-md">
-                {SPEEDS.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left hover:bg-white/10"
-                    onClick={() => {
-                      if (video.current) video.current.playbackRate = s;
-                      setSpeed(s);
-                      setMenu(false);
-                    }}
-                  >
-                    <span className="w-4">{s === speed && <Check size={15} />}</span>
-                    {s === 1 ? "Normal" : `${s}×`}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       )}
