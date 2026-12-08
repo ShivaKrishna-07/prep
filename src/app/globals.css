@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * Prep's look, taken from its pitch video: warm paper behind white cards, black ink, hairline borders, a muted
+ * Prep's look: warm paper behind white cards, black ink, hairline borders, a muted
  * grey for secondary text, Inter, soft lifting shadows, black pill badges, and one accent, a highlighter yellow
  * swept behind the words that matter. Colours are RGB channels so Tailwind can add opacity (bg-card/80).
  */
@@ -114,6 +114,14 @@
     background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 38px, var(--rule) 38px, var(--rule) 39px);
     -webkit-mask-image: radial-gradient(75% 70% at 50% 40%, black 30%, transparent 92%);
     mask-image: radial-gradient(75% 70% at 50% 40%, black 30%, transparent 92%);
+  }
+
+  .prep-landing {
+    background-color: rgb(var(--background));
+    background-image:
+      linear-gradient(90deg, transparent 0%, transparent 7.8%, rgb(var(--marker) / 0.13) 7.9%, transparent 8.05%, transparent 91.95%, rgb(var(--marker) / 0.1) 92.1%, transparent 92.2%),
+      radial-gradient(ellipse at 50% 0%, rgb(var(--glow) / var(--glow-alpha)), transparent 58%);
+    background-attachment: fixed;
   }
 
   h1,
@@ -310,16 +318,16 @@
 }
 
 /*
- * /demo's first screen holds the fixed bar (4rem), the small title (4rem), the space around them and the film,
- * whole, at any size: the film is as wide as the screen allows or as wide as the height left over allows at 16:9.
- * svh where the browser has it, so a phone's browser bar can't push the film below the fold.
+ * /demo's first screen holds the fixed bar (4rem), the small title (4rem), the space around them and the video,
+ * whole, at any size: the video is as wide as the screen allows or as wide as the height left over allows at 16:9.
+ * svh where the browser has it, so a phone's browser bar can't push the video below the fold.
  */
 .demo-stage {
   min-height: 100vh;
   min-height: 100svh;
   padding-top: 4rem;
 }
-.demo-film {
+.demo-video {
   width: min(100%, calc((100vh - 11.5rem) * 16 / 9));
   width: min(100%, calc((100svh - 11.5rem) * 16 / 9));
 }

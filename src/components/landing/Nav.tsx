@@ -1,11 +1,10 @@
 "use client";
 
-// The bar that stays with you: the sections, the film, the theme, Sign in and Get started. Clear on the paper at
+// The bar that stays with you: the sections, the product video, Sign in and Get started. Clear on the paper at
 // the top, frosted once you scroll. On /demo it's the same bar, with the sections linking back home.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
 import { Logo } from "./kit";
 import { NAV } from "./content";
 
@@ -18,7 +17,7 @@ export function Nav({ base = "" }: { base?: string }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  // A link to a section of the landing ("#faq") goes home first from other pages
+  // A link to a landing section goes home first from other pages
   const href = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
 
   return (
@@ -37,9 +36,6 @@ export function Nav({ base = "" }: { base?: string }) {
           ))}
         </div>
         <div className="ml-auto hidden items-center gap-2 lg:flex">
-          <span className="grid size-9 place-items-center">
-            <ThemeToggle />
-          </span>
           <Link href="/sign-in" className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-foreground/80 transition-colors hover:text-foreground">
             Sign in
           </Link>
@@ -48,9 +44,6 @@ export function Nav({ base = "" }: { base?: string }) {
           </Link>
         </div>
         <div className="ml-auto flex items-center gap-2 lg:hidden">
-          <span className="grid size-9 place-items-center">
-            <ThemeToggle />
-          </span>
           <button type="button" className="btn-icon size-10" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>

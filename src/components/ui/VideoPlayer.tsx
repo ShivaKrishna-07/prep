@@ -29,7 +29,7 @@ export function VideoPlayer({
   autoPlay?: boolean;
   big?: boolean;
   preload?: "none" | "metadata" | "auto";
-  /** A short line under the big play button, before the first play ("Watch the film · 1:03") */
+  /** A short line under the big play button, before the first play. */
   label?: string;
   title?: string;
 }) {

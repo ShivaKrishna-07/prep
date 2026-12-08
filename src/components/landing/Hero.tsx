@@ -142,8 +142,8 @@ export function Hero() {
           <Link href="/sign-up" className={BTN.ink}>
             Get started <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-          <a href="#film" className={BTN.outline}>
-            <Play size={15} fill="currentColor" /> Watch the film
+          <a href="#video" className={BTN.outline}>
+            <Play size={15} fill="currentColor" /> See Prep in action
           </a>
         </motion.div>
         <motion.p initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 1.1 }} className="mt-5 text-[14px] text-muted">

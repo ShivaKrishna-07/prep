@@ -9,8 +9,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     links: [
       { label: "New features", href: "#tonight", section: true },
       { label: "Already in Prep", href: "#features", section: true },
-      { label: "The film", href: "/demo" },
-      { label: "FAQ", href: "#faq", section: true },
+      { label: "Product video", href: "/demo" },
     ],
   },
   {

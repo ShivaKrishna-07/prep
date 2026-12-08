@@ -60,7 +60,7 @@ export function FinalCta() {
           <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 ease-spring group-hover:scale-110">
             <Play size={10} fill="currentColor" className="ml-px" />
           </span>
-          Or watch the film first
+          Or see Prep in action first
         </Link>
       </div>
     </section>
