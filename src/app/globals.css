@@ -309,6 +309,33 @@
   animation-iteration-count: infinite;
 }
 
+/*
+ * /demo's first screen holds the fixed bar (4rem), the small title (4rem), the space around them and the film,
+ * whole, at any size: the film is as wide as the screen allows or as wide as the height left over allows at 16:9.
+ * svh where the browser has it, so a phone's browser bar can't push the film below the fold.
+ */
+.demo-stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 4rem;
+}
+.demo-film {
+  width: min(100%, calc((100vh - 11.5rem) * 16 / 9));
+  width: min(100%, calc((100svh - 11.5rem) * 16 / 9));
+}
+
+/* The landing's pinned story: its picture gives a little on short screens, so it always fits */
+@media (max-height: 820px) {
+  .fit-short {
+    transform: scale(0.9);
+  }
+}
+@media (max-height: 720px) {
+  .fit-short {
+    transform: scale(0.8);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,35 +1,22 @@
 "use client";
 
-import Footer from "@/components/footer/Footer";
-import Navbar from "@/components/header/Navbar";
-import MobileMenuBar from "@/components/mobile/BottomNavigation";
-import { useIsMobile } from "@/hooks/useIsMobile";
+import AppChrome from "@/components/AppChrome";
 import { usePathname } from "next/navigation";
+
+// Pages that draw their own chrome: "/" (the landing for visitors; for a signed-in student it wraps the home in
+// AppChrome itself, see app/page.tsx) and /demo. Every other page gets the app's navbar, footer and tab bar.
+const OWN_CHROME = ["/", "/demo"];
 
 type ClientLayoutProps = {
   children: React.ReactNode;
 };
 
 const ClientLayout = ({ children }: ClientLayoutProps) => {
-  const isMobile = useIsMobile();
-  const pathname = usePathname()
+  const pathname = usePathname();
+  // trailingSlash is on, so "/demo/" is "/demo"
+  const path = pathname.replace(/\/+$/, "") || "/";
 
-  const hideFooter = pathname.startsWith('/chatbot')
-  const hideNavbar = pathname.startsWith('/chatbot') || pathname.startsWith('/profile');
-
-  return (
-    <div>
-        {!hideNavbar && <Navbar />}
-
-        {children}
-
-        {isMobile ? <MobileMenuBar /> : !hideFooter && <Footer />}
-
-        {/* Add padding so content doesn't go behind fixed mobile menu */}
-        {isMobile && !hideFooter && <div className="h-[100px]" />}
-     
-    </div>
-  );
+  return <div>{OWN_CHROME.includes(path) ? children : <AppChrome>{children}</AppChrome>}</div>;
 };
 
 export default ClientLayout;
